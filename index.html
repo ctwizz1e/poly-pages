@@ -231,6 +231,19 @@
     .loading { color: var(--text-muted); font-size: 13px; padding: 8px 0; }
     .error   { color: var(--loss);       font-size: 13px; padding: 8px 0; }
 
+    /* ── Forecast health banner (forecast_health.py, 20:40 ET) ── */
+    .health-banner {
+      margin: 12px 24px 0;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 12px;
+      background: #ffeef0;
+      border: 1px solid #f5b5bd;
+      color: #86181d;
+    }
+    .health-banner.fixed { background: #fff8e6; border-color: #f0d896; color: #6a5400; }
+    .health-banner ul { margin: 4px 0 0 18px; }
+
     /* ── Strategy note banner (Contrarian tab) ── */
     .strategy-note {
       background: #fff8e6;
@@ -249,6 +262,8 @@
   <h1>Weather Bot</h1>
   <div id="status-bar">Updated: <span id="last-updated">—</span></div>
 </header>
+
+<div id="forecast-health" class="health-banner" hidden></div>
 
 <div class="tabs-header">
   <button class="tab-btn active" data-tab="daily">Daily</button>
@@ -1062,8 +1077,34 @@ async function fetchJson(url) {
   return r.json();
 }
 
+// Forecast health (data/forecast_health.json, written 20:40 ET for tomorrow's markets): show a
+// banner while the report's target date hasn't passed and it lists problems.
+async function renderForecastHealth(t) {
+  const el = document.getElementById("forecast-health");
+  try {
+    const h = await fetchJson(`data/forecast_health.json?t=${t}`);
+    const todayEt = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (!h || h.status === "ok" || !h.problems?.length || h.target_date < todayEt) return;
+    const head = h.status === "fixed"
+      ? `Forecast inputs for ${h.target_date} were stale or incomplete and were fixed before the daily run`
+      : `Forecast inputs for ${h.target_date} are stale or incomplete${h.fix_enabled ? " (the fix didn't clear them)" : " (fix off)"}`;
+    const items = h.problems.slice(0, 8).map(p => `<li>${escapeHtml(p)}</li>`).join("");
+    const more = h.problems.length > 8 ? `<li>…and ${h.problems.length - 8} more</li>` : "";
+    el.innerHTML = `<strong>${head}</strong> (checked ${escapeHtml(h.generated_at.replace("T", " "))})<ul>${items}${more}</ul>`;
+    el.classList.toggle("fixed", h.status === "fixed");
+    el.hidden = false;
+  } catch (e) {
+    /* no report yet: no banner */
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 async function load() {
   const t = Date.now();
+  renderForecastHealth(t);
 
   const [betsResults, contrarianResults, confidenceResults, fcResults] = await Promise.all([
     Promise.allSettled(LOCATIONS.map(l => fetchJson(`data/recent_bets_${l.code}.json?t=${t}`))),
