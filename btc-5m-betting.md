@@ -131,6 +131,11 @@ normal held-to-settlement trade).
   still settles it normally once the market resolves — it just never gets a chance to exit
   early). Short-lived in practice (positions live at most ~4 minutes), but worth knowing before
   assuming every position got a fair shot at the exit stop.
+- **Never leave a websocket without an `error` listener.** Under Bun, `ws` is Bun's shim, and
+  `removeAllListeners()` doesn't remove its native error forwarder, so an error that a dropped
+  socket fires later (e.g. `terminate()` while still CONNECTING) has no listener and kills the
+  process. That crashed the bot on 2026-11-30 and 2026-12-03. Drop sockets with
+  `discardSocket()` from `src/clients/wsReconnect.ts`.
 - **The exit is a market order (FOK), not a limit order**, on purpose — a stop that might not
   fill defeats the point. If the SELL fails (e.g. a FOK with no fillable liquidity), the bot
   logs an error and leaves the position open to retry next poll tick (5s later); it does not
