@@ -21,8 +21,17 @@ lives. For what has already been tested (and rejected), read the investigation l
   filter, tiered sizing, and the model-probability exit stop were all exceptions made
   deliberately (each shipped the same day it was validated) — not a reversal of this rule, but
   don't take that as license to change things casually either.
-- **Nothing schedules it.** There is no cron job, scheduler job or process-manager entry. The
-  bot and the settler are started by hand.
+- **What keeps it running.** `python/start_schedulers.ps1` (the `poly-schedulers` logon task)
+  starts it with `--dry-run --bet-fraction-of-balance 0.01`. The `poly-btc5m-watchdog` task
+  runs `python/btc5m_watchdog.ps1` every 5 minutes (through `python/run_hidden.pyw`, so no
+  window flashes) and starts the bot again if no bun process with `btc5mFairValueBot` in its
+  command line is running. Any copy counts, including a test run from a worktree. If runs keep
+  dying within 30 minutes, it backs off to about one restart an hour. Both starters go through
+  that one script and one lock, so they can't start a second copy. Every start is logged to
+  `logs/btc5m_watchdog.log`, with how long the dead run lived and the tail of its `.err.log`.
+  The task's registration command is in the script's header. **To stop the bot on purpose, run
+  `Disable-ScheduledTask poly-btc5m-watchdog` first**, or it is back within 5 minutes. The
+  settler is still started by hand.
 - **The old Strat Bot is gone.** `syncStratBot.ts`, `python/api/main.py` and the
   `stop-loss-bot` scripts in `package.json` point to files that no longer exist. The
   fair-value bot reuses Strat Bot's `strat_order` table, and tags its rows with
@@ -90,6 +99,7 @@ Postgres pulls in `python/models/btc_5m/cache/`.
 | What | File |
 |---|---|
 | Live bot | `src/bots/btc5mFairValueBot.ts` |
+| Starting / restarting it | `python/btc5m_watchdog.ps1` (called by `python/start_schedulers.ps1` at logon and the `poly-btc5m-watchdog` task every 5 min); starts logged to `logs/btc5m_watchdog.log` |
 | Settler (writes `final_value` once a market resolves) | `src/bots/btc5mFairValueSettler.ts` |
 | Model, live TS port | `src/services/btcFairValueModel.ts` |
 | Model, reference Python | `python/models/btc_5m/fair_value.py` |
