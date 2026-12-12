@@ -1,8 +1,17 @@
 {
-  "generated_at": "2026-12-11T23:58:23",
+  "generated_at": "2026-12-12T00:00:22",
   "location": "lax",
   "location_name": "Los Angeles, CA",
   "days": [
+    {
+      "date": "2026-12-12",
+      "daily": {
+        "mu": 70.5,
+        "sigma": 2.02
+      },
+      "intraday": [],
+      "obs_daily_max": null
+    },
     {
       "date": "2026-12-11",
       "daily": {
@@ -15,69 +24,69 @@
           "mu": 70.03,
           "sigma": 1.39,
           "obs_temp": 53.6,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 4.5,
           "mu": 70.07,
           "sigma": 1.34,
           "obs_temp": 53.6,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 5.0,
           "mu": 70.1,
           "sigma": 1.3,
           "obs_temp": 53.6,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 5.5,
           "mu": 69.86,
           "sigma": 1.73,
-          "obs_temp": 51.8,
-          "obs_max": 57.2
+          "obs_temp": 53.6,
+          "obs_max": 62.6
         },
         {
           "hour": 6.0,
           "mu": 69.58,
           "sigma": 1.69,
           "obs_temp": 53.6,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 6.5,
           "mu": 69.86,
           "sigma": 1.63,
           "obs_temp": 55.4,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 7.0,
           "mu": 69.93,
           "sigma": 1.6,
-          "obs_temp": 55.4,
-          "obs_max": 57.2
+          "obs_temp": 55.0,
+          "obs_max": 62.6
         },
         {
           "hour": 7.5,
           "mu": 69.88,
           "sigma": 1.68,
           "obs_temp": 57.2,
-          "obs_max": 57.2
+          "obs_max": 62.6
         },
         {
           "hour": 8.0,
           "mu": 70.01,
           "sigma": 1.68,
-          "obs_temp": 57.2,
+          "obs_temp": 55.4,
           "obs_max": 62.6
         },
         {
           "hour": 8.5,
           "mu": 70.1,
           "sigma": 1.69,
-          "obs_temp": 57.2,
+          "obs_temp": 60.8,
           "obs_max": 62.6
         },
         {
@@ -91,14 +100,14 @@
           "hour": 9.5,
           "mu": 70.66,
           "sigma": 1.57,
-          "obs_temp": 64.4,
+          "obs_temp": 62.6,
           "obs_max": 64.4
         },
         {
           "hour": 10.0,
           "mu": 70.86,
           "sigma": 1.45,
-          "obs_temp": 64.0,
+          "obs_temp": 64.4,
           "obs_max": 66.2
         }
       ],
@@ -204,107 +213,6 @@
         }
       ],
       "obs_daily_max": 80.6
-    },
-    {
-      "date": "2026-12-09",
-      "daily": {
-        "mu": 74.86,
-        "sigma": 1.88
-      },
-      "intraday": [
-        {
-          "hour": 4.0,
-          "mu": 75.01,
-          "sigma": 1.45,
-          "obs_temp": 50.0,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 4.5,
-          "mu": 75.39,
-          "sigma": 1.45,
-          "obs_temp": 53.6,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 5.0,
-          "mu": 75.39,
-          "sigma": 1.51,
-          "obs_temp": 51.8,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 5.5,
-          "mu": 73.86,
-          "sigma": 1.61,
-          "obs_temp": 51.8,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 6.0,
-          "mu": 73.99,
-          "sigma": 1.59,
-          "obs_temp": 51.8,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 6.5,
-          "mu": 74.07,
-          "sigma": 1.67,
-          "obs_temp": 55.4,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 7.0,
-          "mu": 74.24,
-          "sigma": 2.06,
-          "obs_temp": 55.4,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 7.5,
-          "mu": 75.04,
-          "sigma": 1.89,
-          "obs_temp": 53.6,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 8.0,
-          "mu": 74.67,
-          "sigma": 1.72,
-          "obs_temp": 55.4,
-          "obs_max": 64.4
-        },
-        {
-          "hour": 8.5,
-          "mu": 74.61,
-          "sigma": 1.68,
-          "obs_temp": 60.8,
-          "obs_max": 64.4
-        },
-        {
-          "hour": 9.0,
-          "mu": 75.33,
-          "sigma": 1.62,
-          "obs_temp": 64.4,
-          "obs_max": 68.0
-        },
-        {
-          "hour": 9.5,
-          "mu": 75.69,
-          "sigma": 1.48,
-          "obs_temp": 66.2,
-          "obs_max": 68.0
-        },
-        {
-          "hour": 10.0,
-          "mu": 75.5,
-          "sigma": 1.37,
-          "obs_temp": 68.0,
-          "obs_max": 69.8
-        }
-      ],
-      "obs_daily_max": 75.2
     }
   ]
 }
