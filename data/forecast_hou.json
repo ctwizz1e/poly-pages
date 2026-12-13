@@ -1,8 +1,17 @@
 {
-  "generated_at": "2026-12-12T23:59:34",
+  "generated_at": "2026-12-13T00:01:28",
   "location": "hou",
   "location_name": "Houston, TX",
   "days": [
+    {
+      "date": "2026-12-13",
+      "daily": {
+        "mu": 76.52,
+        "sigma": 3.19
+      },
+      "intraday": [],
+      "obs_daily_max": null
+    },
     {
       "date": "2026-12-12",
       "daily": {
@@ -57,14 +66,14 @@
           "mu": 77.85,
           "sigma": 1.16,
           "obs_temp": 64.4,
-          "obs_max": 66.0
+          "obs_max": 66.2
         },
         {
           "hour": 7.5,
           "mu": 77.81,
           "sigma": 1.08,
           "obs_temp": 64.4,
-          "obs_max": 66.0
+          "obs_max": 66.2
         },
         {
           "hour": 8.0,
@@ -77,7 +86,7 @@
           "hour": 8.5,
           "mu": 78.04,
           "sigma": 1.67,
-          "obs_temp": 66.0,
+          "obs_temp": 66.2,
           "obs_max": 66.2
         },
         {
@@ -105,7 +114,7 @@
           "hour": 10.5,
           "mu": 77.73,
           "sigma": 1.63,
-          "obs_temp": 66.0,
+          "obs_temp": 66.2,
           "obs_max": 66.2
         },
         {
@@ -126,7 +135,7 @@
           "hour": 12.0,
           "mu": 75.37,
           "sigma": 1.4,
-          "obs_temp": 70.0,
+          "obs_temp": 69.8,
           "obs_max": 73.4
         },
         {
@@ -312,163 +321,6 @@
           "mu": 68.4,
           "sigma": 1.01,
           "obs_temp": 66.2,
-          "obs_max": 69.8
-        }
-      ],
-      "obs_daily_max": 69.8
-    },
-    {
-      "date": "2026-12-10",
-      "daily": {
-        "mu": 68.05,
-        "sigma": 2.9
-      },
-      "intraday": [
-        {
-          "hour": 4.0,
-          "mu": 66.64,
-          "sigma": 2.63,
-          "obs_temp": 46.4,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 4.5,
-          "mu": 66.71,
-          "sigma": 1.71,
-          "obs_temp": 46.4,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 5.0,
-          "mu": 66.74,
-          "sigma": 1.71,
-          "obs_temp": 46.4,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 5.5,
-          "mu": 66.34,
-          "sigma": 1.68,
-          "obs_temp": 46.4,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 6.0,
-          "mu": 66.34,
-          "sigma": 1.68,
-          "obs_temp": 46.4,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 6.5,
-          "mu": 66.44,
-          "sigma": 1.63,
-          "obs_temp": 44.6,
-          "obs_max": 50.0
-        },
-        {
-          "hour": 7.0,
-          "mu": 66.3,
-          "sigma": 1.66,
-          "obs_temp": 46.4,
-          "obs_max": 51.8
-        },
-        {
-          "hour": 7.5,
-          "mu": 66.21,
-          "sigma": 1.55,
-          "obs_temp": 48.2,
-          "obs_max": 51.8
-        },
-        {
-          "hour": 8.0,
-          "mu": 68.04,
-          "sigma": 1.55,
-          "obs_temp": 51.8,
-          "obs_max": 55.9
-        },
-        {
-          "hour": 8.5,
-          "mu": 68.36,
-          "sigma": 1.57,
-          "obs_temp": 53.6,
-          "obs_max": 55.9
-        },
-        {
-          "hour": 9.0,
-          "mu": 68.32,
-          "sigma": 1.45,
-          "obs_temp": 55.4,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 9.5,
-          "mu": 69.15,
-          "sigma": 1.64,
-          "obs_temp": 57.2,
-          "obs_max": 59.0
-        },
-        {
-          "hour": 10.0,
-          "mu": 69.25,
-          "sigma": 1.71,
-          "obs_temp": 59.0,
-          "obs_max": 62.6
-        },
-        {
-          "hour": 10.5,
-          "mu": 68.36,
-          "sigma": 1.36,
-          "obs_temp": 60.8,
-          "obs_max": 62.6
-        },
-        {
-          "hour": 11.0,
-          "mu": 68.33,
-          "sigma": 1.22,
-          "obs_temp": 62.6,
-          "obs_max": 64.9
-        },
-        {
-          "hour": 11.5,
-          "mu": 68.35,
-          "sigma": 1.01,
-          "obs_temp": 64.4,
-          "obs_max": 64.9
-        },
-        {
-          "hour": 12.0,
-          "mu": 68.18,
-          "sigma": 1.01,
-          "obs_temp": 64.4,
-          "obs_max": 66.9
-        },
-        {
-          "hour": 12.5,
-          "mu": 69.1,
-          "sigma": 1.02,
-          "obs_temp": 66.2,
-          "obs_max": 66.9
-        },
-        {
-          "hour": 13.0,
-          "mu": 69.11,
-          "sigma": 1.02,
-          "obs_temp": 66.2,
-          "obs_max": 68.0
-        },
-        {
-          "hour": 14.0,
-          "mu": 69.01,
-          "sigma": 0.99,
-          "obs_temp": 68.0,
-          "obs_max": 69.8
-        },
-        {
-          "hour": 15.0,
-          "mu": 69.16,
-          "sigma": 1.01,
-          "obs_temp": 68.0,
           "obs_max": 69.8
         }
       ],
