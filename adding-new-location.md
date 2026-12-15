@@ -1,6 +1,6 @@
 # Adding a New Weather Trading Location
 
-This guide covers every step required to add a new Kalshi high-temperature market location, from database setup through live prediction and the poly-pages tab. Steps are ordered by dependency — complete them in sequence.
+This guide covers every step required to add a new Kalshi high-temperature market location, from database setup through live prediction and the dashboard tab. Steps are ordered by dependency — complete them in sequence.
 
 The example throughout uses **LAX** (Los Angeles, `KXHIGHLAX`, station `KLAX`).
 
@@ -304,11 +304,11 @@ Verify in the logs:
 
 ---
 
-## Phase 9 — poly-pages tab
+## Phase 9 — dashboard tab
 
-Once `docs/data/*_lax.json` files are present and the HTML changes from Phase 4 are committed, the poly-pages site will show a **Los Angeles** tab at `?location=lax`. The tab goes live automatically on the next GitHub Pages deploy.
+Once `docs/data/*_lax.json` files are present and the HTML changes from Phase 4 are committed, the dashboard (`docs/index.html`) will show a **Los Angeles** tab at `?location=lax`.
 
-Verify at: `https://<your-pages-url>/index.html?location=lax`
+Verify by serving `docs/` locally (`python -m http.server --directory docs`) and opening `http://localhost:8000/index.html?location=lax`
 
 ---
 
@@ -334,4 +334,4 @@ Verify at: `https://<your-pages-url>/index.html?location=lax`
 - [ ] Retrain give-up classifier (`train_give_up_classifier.py`)
 - [ ] Smoke-test inference for today's date
 - [ ] Restart scheduler and verify logs
-- [ ] Confirm poly-pages tab loads at `?location=<code>`
+- [ ] Confirm dashboard tab loads at `?location=<code>`
